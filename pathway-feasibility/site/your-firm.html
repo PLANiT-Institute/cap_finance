@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluate a firm: pathway feasibility</title>
+<meta name="description" content="Enter a steelmaker's output, emissions, furnaces and finances and see how much of the pathway's required conversion it can deliver. Runs in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<a class="brand" href="index.html"><b>PLANiT</b><span>Pathway feasibility</span></a>
+<nav aria-label="Sections">
+<a href="index.html">Four firms</a>
+<a href="your-firm.html" aria-current="page">Your firm</a>
+<a href="method.html">Method and data</a>
+<a href="https://github.com/PLANiT-Institute/cap_finance/tree/main/pathway-feasibility">Code on GitHub</a>
+</nav>
+</header>
+
+<main>
+<section class="lead small">
+<h1>Evaluate a firm</h1>
+<p>The values below describe an invented firm. Replace them with a company's own figures. The calculation runs in your browser; nothing is sent anywhere and nothing is stored.</p>
+</section>
+<noscript><p class="note">This page computes in your browser and needs JavaScript. The same calculation is available from the command line: python -m pfr evaluate my_firm.json</p></noscript>
+
+<div class="work">
+<form id="form" novalidate>
+
+<fieldset class="group">
+<legend>Output and emissions</legend>
+<div class="fields">
+<div class="field"><label for="steel_Mt">Crude steel</label><div><input id="steel_Mt" inputmode="decimal" autocomplete="off"><span>Mt per year</span></div></div>
+<div class="field"><label for="emissions_Mt">Emissions</label><div><input id="emissions_Mt" inputmode="decimal" autocomplete="off"><span>MtCO2 per year</span></div></div>
+<div class="field"><label for="bf_steel_Mt">Blast-furnace steel</label><div><input id="bf_steel_Mt" inputmode="decimal" autocomplete="off"><span>Mt per year</span></div></div>
+<div class="field"><label for="bf_share_2020">Blast-furnace share in 2020</label><div><input id="bf_share_2020" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+<div class="field"><label for="cut_t_per_t">CO2 removed per tonne converted</label><div><input id="cut_t_per_t" inputmode="decimal" autocomplete="off"><span>tCO2</span></div></div>
+<div class="field"><label for="country">Country</label><div><select id="country"><option value="KR">Korea</option><option value="JP">Japan</option><option value="OTHER">Other</option></select></div><p class="hint">For Korea the running-cost gap is reduced by the value of allowances saved.</p></div>
+</div>
+</fieldset>
+
+<fieldset class="group">
+<legend>Blast furnaces</legend>
+<div class="scroll">
+<table class="furnaces">
+<thead><tr><th scope="col">Furnace</th><th scope="col">Last relining, year</th><th scope="col">Announced stop, year</th><th scope="col">Share of capacity, %</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+<tbody id="furnaces"></tbody>
+</table>
+</div>
+<p class="hint">Leave the announced stop empty if none has been announced. The shares must add up to 100.</p>
+<button type="button" class="ghost" id="add">Add a furnace</button>
+</fieldset>
+
+<fieldset class="group">
+<legend>Finance</legend>
+<div class="fields">
+<div class="field"><label for="debt_room_own">Debt room under its own ceiling</label><div><input id="debt_room_own" inputmode="decimal" autocomplete="off"><span>bn USD</span></div><p class="hint">Negative if the ceiling is already passed.</p></div>
+<div class="field"><label for="free_cash_per_year">Free cash per year</label><div><input id="free_cash_per_year" inputmode="decimal" autocomplete="off"><span>bn USD</span></div></div>
+<div class="field"><label for="other_announced_investment">Other announced investment</label><div><input id="other_announced_investment" inputmode="decimal" autocomplete="off"><span>bn USD</span></div></div>
+<div class="field"><label for="already_financed_Mt">Conversion already financed</label><div><input id="already_financed_Mt" inputmode="decimal" autocomplete="off"><span>Mt</span></div></div>
+</div>
+</fieldset>
+
+<div class="controls" id="controls">
+<fieldset><legend>Furnace campaign length, years</legend><div class="seg" data-key="life">
+<button type="button" data-value="15">15</button><button type="button" data-value="17">17</button><button type="button" data-value="20">20</button><button type="button" data-value="22">22</button><button type="button" data-value="25">25</button></div></fieldset>
+<fieldset><legend>Pathway</legend><div class="seg" data-key="pathway">
+<button type="button" data-value="Below 2C">Below 2°C</button><button type="button" data-value="1.5C">1.5°C</button></div></fieldset>
+<fieldset><legend>Year the pathway is to be met</legend><div class="seg" data-key="T">
+<button type="button" data-value="2030">2030</button><button type="button" data-value="2033">2033</button><button type="button" data-value="2035">2035</button></div></fieldset>
+<fieldset><legend>Other announced investment kept</legend><div class="seg" data-key="commit">
+<button type="button" data-value="1">All</button><button type="button" data-value="0.5">Half</button><button type="button" data-value="0">None</button></div></fieldset>
+</div>
+</form>
+
+<aside class="result" aria-labelledby="r-eyebrow">
+<p class="eyebrow" id="r-eyebrow">Result for the values on this page</p>
+<p class="problem" id="problem" aria-live="polite"></p>
+<div id="answer">
+<p class="headline"><b id="r-can"></b><span id="r-of"></span></p>
+<div id="r-band"></div>
+<ul class="lost" id="r-lost"></ul>
+<h2 id="r-title"></h2>
+<dl class="limits" id="r-limits"></dl>
+<p class="chart-title">Emission intensity, tCO2 per tonne of steel</p>
+<div id="r-chart"></div>
+</div>
+<div class="actions">
+<button type="button" class="solid" id="download">Download as JSON</button>
+<label class="ghost file">Open a JSON file<input type="file" id="open" accept="application/json,.json"></label>
+<button type="button" class="ghost" id="reset">Reset to the example</button>
+</div>
+<p class="hint">The downloaded file runs with the command-line tool: python -m pfr evaluate my_firm.json</p>
+</aside>
+</div>
+</main>
+
+<footer class="foot">
+<p>The result is not a score. It says how much of the required conversion the three conditions leave room for, and which of them binds first, under the assumptions chosen above.</p>
+<p>Working paper, PLANiT Institute, 2026, not yet peer reviewed. Code and data under GPL-3.0.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="pfr.js"></script>
+<script src="figure.js"></script>
+<script src="firm.js"></script>
+</body>
+</html>

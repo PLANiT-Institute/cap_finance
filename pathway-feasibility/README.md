@@ -94,6 +94,8 @@ Firms carry labels (P, N, Q, R) and furnaces carry codes. The inputs come from p
 | `expected/` | stored results that `run_all.py` and the tests compare against |
 | `tests/` | reproduction, arithmetic, direction of every assumption, own-firm input, name check |
 | `tools/check_names.py` | name check |
+| `site/` | the same method as a static web page (see `site/README.md`) |
+| `tools/build_site_data.py` | writes `site/data.js` from the data files |
 | `METHOD.md`, `DATA.md` | the method and the inputs in full |
 
 ## Licence

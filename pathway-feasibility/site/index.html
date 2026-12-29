@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathway feasibility: what stops a steelmaker from following the pathway?</title>
+<meta name="description" content="How much of the blast-furnace conversion a sector pathway requires can a steelmaker deliver, given furnace life, the money it can raise and its other announced investments?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<a class="brand" href="index.html"><b>PLANiT</b><span>Pathway feasibility</span></a>
+<nav aria-label="Sections">
+<a href="index.html" aria-current="page">Four firms</a>
+<a href="your-firm.html">Your firm</a>
+<a href="method.html">Method and data</a>
+<a href="https://github.com/PLANiT-Institute/cap_finance/tree/main/pathway-feasibility">Code on GitHub</a>
+</nav>
+</header>
+
+<main>
+<section class="lead">
+<h1>What stops a steelmaker from following the pathway?</h1>
+<p>A sector pathway says how far a steelmaker's emissions should fall by a given year. We ask how much of the required blast-furnace conversion each company can deliver without scrapping a furnace early, within the money it can raise, and while keeping the investments it has already announced.</p>
+</section>
+
+<noscript><p class="note">This page computes the figure in your browser and needs JavaScript. The numbers are also in the README of the code on GitHub.</p></noscript>
+
+<section class="figure" id="firms" aria-labelledby="fig-title">
+<div class="fig-head">
+<div>
+<h2 id="fig-title">Required conversion and what each condition holds back</h2>
+<p class="sub" id="fig-sub">Blast-furnace steel capacity to convert, in Mt. Each strip that leaves the band is capacity one condition holds back.</p>
+</div>
+<ul class="key" aria-label="Colours">
+<li><span class="sw can"></span>can convert</li>
+<li><span class="sw furnace"></span>1 furnace life</li>
+<li><span class="sw money"></span>2 money it can raise</li>
+<li><span class="sw plans"></span>3 other announced investment</li>
+</ul>
+</div>
+<div class="rows" id="rows"></div>
+<div class="controls" id="controls">
+<fieldset><legend>Furnace campaign length, years</legend><div class="seg" data-key="life">
+<button type="button" data-value="15">15</button><button type="button" data-value="17">17</button><button type="button" data-value="20">20</button><button type="button" data-value="22">22</button><button type="button" data-value="25">25</button></div></fieldset>
+<fieldset><legend>Pathway</legend><div class="seg" data-key="pathway">
+<button type="button" data-value="Below 2C">Below 2°C</button><button type="button" data-value="1.5C">1.5°C</button></div></fieldset>
+<fieldset><legend>Year the pathway is to be met</legend><div class="seg" data-key="T">
+<button type="button" data-value="2030">2030</button><button type="button" data-value="2033">2033</button><button type="button" data-value="2035">2035</button></div></fieldset>
+<fieldset><legend>Other announced investment kept</legend><div class="seg" data-key="commit">
+<button type="button" data-value="1">All</button><button type="button" data-value="0.5">Half</button><button type="button" data-value="0">None</button></div></fieldset>
+</div>
+<p class="note" id="note"></p>
+</section>
+
+<section class="detail" id="detail" aria-live="polite">
+<div>
+<p class="eyebrow">Selected in the figure</p>
+<h2 id="d-title"></h2>
+<dl id="d-list"></dl>
+</div>
+<div>
+<p class="chart-title">Emission intensity, tCO2 per tonne of steel</p>
+<div id="d-chart"></div>
+</div>
+</section>
+
+<section class="block" id="conditions">
+<h2>Three conditions, one unit</h2>
+<p>Each condition is turned into a limit in the same unit, million tonnes of steel capacity. The smallest limit is what the company can convert, and the condition behind it is what stops the company.</p>
+<ol class="steps">
+<li><div class="n">1</div><h3>Furnace life</h3>Only furnaces whose campaign ends by the target year, or whose closure is announced, are counted as available to convert.</li>
+<li><div class="n">2</div><h3>Money it can raise</h3>Debt room and free cash to the target year must pay for the new plant and for the years it runs at a cost gap.</li>
+<li><div class="n">3</div><h3>Other announced investment</h3>What the company has already promised to spend elsewhere is taken out of those funds.</li>
+</ol>
+</section>
+
+<section class="pair">
+<div>
+<h2>Checked against past decisions</h2>
+<p id="backtest"></p>
+</div>
+<div>
+<h2>Try it with your own firm</h2>
+<p>Enter a company's output, emissions, furnaces and finances. The calculation runs in your browser and nothing is sent anywhere.</p>
+<a class="button" href="your-firm.html">Evaluate a firm</a>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<p>Firms carry labels, not names. The inputs come from public reports, so a reader who knows the industry can work out which firm is which. The labels are there because this is a method, not a rating of named companies.</p>
+<p>Working paper, PLANiT Institute, 2026, not yet peer reviewed. Code and data under GPL-3.0.</p>
+</footer>
+
+</div>
+<script src="data.js"></script>
+<script src="pfr.js"></script>
+<script src="figure.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
