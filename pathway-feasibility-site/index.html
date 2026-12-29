@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>고로 철강사 전환 가능량 평가</title>
+<meta name="claude:search" content="고로 철강사가 섹터 감축 경로의 요구 가운데 얼마를 전환할 수 있는지 계산하는 한국어 평가 도구. 익명 4개사의 결과를 흐름 그림으로 보여 주고, 가정을 바꾸거나 회사 값을 직접 넣어 다시 계산한다. 과거 고로 결정과의 대조, 계산 방법, 자료와 한계를 함께 싣는다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="철강업의 감축 경로가 요구하는 고로 전환 가운데 회사가 할 수 있는 양과 막는 조건을 계산한다.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="플랜잇, 처음으로"><b>PLAN<i>i</i>T</b></a>
+    <nav aria-label="본문 구역">
+      <a href="#result">네 회사 결과</a><a href="#evaluate">회사 평가</a><a href="#check">검증</a><a href="#method">계산 방법</a><a href="#data">자료와 한계</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="result">
+  <div class="wrap">
+    <h1>고로 철강사 전환 가능량 평가</h1>
+    <p class="lead">Transition Pathway Initiative(TPI)의 2°C 미만 경로를 따르려면 철강 4사는 2033년까지 연간 생산능력 <span id="h-ton">3,600만 톤</span><span class="nw">(<b id="h-req">36.0</b> Mt)</span>의 고로를 전기로나 수소환원 설비로 바꿔야 한다. 고로 수명과 자금의 한도를 지키고 이미 발표한 다른 투자도 그대로 진행한다면, 바꿀 수 있는 양은 많아야 <span class="nw"><b id="h-can">11.2</b> Mt(<b id="h-share">31%</b>)</span>다. 이 가운데 <span class="nw"><span id="h-known">7.4</span> Mt</span>는 이미 발표하고 자금을 마련한 전환이다.</p>
+    <noscript><p class="warn">이 페이지는 브라우저에서 계산하므로 JavaScript가 필요하다. 같은 결과는 GitHub의 도구 설명에도 있다.</p></noscript>
+    <figure class="flow">
+      <div class="draw" id="overview" role="img" aria-labelledby="ov-cap"></div>
+      <figcaption id="ov-cap">경로가 요구하는 전환량이 세 조건을 지나며 줄어드는 과정. 띠의 두께는 톤에 비례하고, 아래로 갈라지는 가지가 전환하지 못하는 양이다. 단위는 고로의 철강 생산능력 기준 백만 톤(Mt).</figcaption>
+    </figure>
+    <h2 class="h2s">회사별로 막는 조건</h2>
+    <div class="reads" id="reads"></div>
+    <details class="table-alt"><summary>같은 결과를 표로 보기</summary><div class="scroll" id="overview-table"></div></details>
+  </div>
+</section>
+
+<section class="ask">
+  <div class="wrap">
+    <h2>평가 질문과 세 가지 조건</h2>
+    <p class="question">철강업의 감축 경로가 회사에 요구하는 고로 전환 가운데, 회사가 아래 세 조건을 지키면서 할 수 있는 양은 얼마인가?</p>
+    <ol class="conds">
+      <li><h3>고로 수명</h3><p>고로는 안쪽 벽돌을 새로 쌓는 공사(개수)를 한 뒤 약 20년을 쓴다. 이 가동 기간이 끝나기 전에 닫으면 쓸 수 있는 설비를 버리게 되므로, 목표 연도까지 가동 기간이 끝나는 고로만 전환 대상으로 센다.</p></li>
+      <li><h3>자금</h3><p>두 가지로 계산한다. 투자 자금은 더 빌릴 수 있는 돈과 목표 연도까지 남는 현금을 합친 것으로, 설비비를 대야 한다. 연간 현금은 한 해에 남는 돈으로, 새 설비가 고로보다 더 드는 운영비(운영비 격차)를 해마다 대야 한다.</p></li>
+      <li><h3>다른 투자</h3><p>해외 사업처럼 회사가 이미 발표한 다른 투자를 그대로 진행하면, 그 돈은 전환에 쓸 수 없다.</p></li>
+    </ol>
+    <p class="note">세 조건을 모두 전환할 수 있는 톤수로 바꿔 서로 비교한다. 결과는 예측이 아니라 상한이다. 전환할 수 있는 회사가 실제로 전환할지는 다루지 않는다.</p>
+  </div>
+</section>
+
+<section id="evaluate">
+  <div class="wrap">
+    <h2>회사 평가</h2>
+    <p class="intro">회사를 고르거나 직접 입력하고, 가정을 바꾸면 결과가 바로 다시 계산된다. 회사는 익명이며 P와 Q는 한국, N과 R은 일본 회사다.</p>
+    <div class="subjects" role="radiogroup" aria-label="평가할 회사" id="subjects"></div>
+    <div id="own" hidden></div>
+    <div class="bench">
+      <details class="assume-box" id="assume-box" open><summary>가정 바꾸기</summary><form class="assume" id="assume" aria-label="가정"></form><p id="mini" aria-hidden="true"></p></details>
+      <div class="out" id="out" aria-live="off"></div>
+    </div>
+    <p class="sr" role="status" id="live"></p>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <h2>검증과 결과의 안정성</h2>
+    <p id="bt-first"></p>
+    <h3>고로 수명 조건과 <span class="nw">2020–2026년</span>의 실제 개수·폐쇄</h3>
+    <p id="bt-main"></p>
+    <p id="bt-early"></p>
+    <figure>
+      <p class="legend"><span><svg width="14" height="14" aria-hidden="true"><circle class="dot-yes" cx="7" cy="7" r="5.5"/></svg>2020–2026년에 개수·폐쇄됐거나 결정된 고로</span><span><svg width="14" height="14" aria-hidden="true"><circle class="dot-no" cx="7" cy="7" r="5.5"/></svg>같은 가동을 이어 가는 고로</span></p>
+      <div class="draw" id="backtest" role="img" aria-labelledby="bt-cap"></div>
+      <figcaption id="bt-cap">고로별 가동 햇수. 2020년 1월에 돌고 있던 가동을 2027년 초까지 이어졌다고 보고 셌다. 그사이 개수하거나 닫은 고로도 같은 방식으로 셌다. 겹치는 점은 위아래로 벌려 놓았다.</figcaption>
+    </figure>
+    <details class="table-alt"><summary>고로 34기를 표로 보기</summary><div class="scroll" id="bt-table"></div></details>
+    <p class="note" id="bt-note"></p>
+
+    <h3>가정 32,400조합에서의 결과</h3>
+    <p>아홉 가지 가정을 모두 조합해 회사마다 32,400번 다시 계산했다. 어느 가정이 더 그럴듯한지는 따지지 않고 똑같이 셌으므로, 조합의 비율은 확률이 아니다. 가운데 절반은 전환 가능 비율을 작은 것부터 늘어놓았을 때 25%와 75% 자리 사이다.</p>
+    <div class="scroll" id="rob-table"></div>
+    <p id="order-note"></p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>계산 방법</h2>
+    <div class="steps">
+      <div><h3>요구량</h3>
+        <p class="eq">R = (E − b·Q) ÷ Δ</p>
+        <p>현재 배출량 E에서 경로가 허용하는 배출량(벤치마크 b × 조강 생산량 Q)을 빼고, 고로 1톤을 바꿀 때 줄어드는 배출량 Δ로 나눈다. b는 고로 철강과 전기로 철강의 벤치마크를 회사의 2020년 생산 비중으로 가중평균한 값이다. 생산량은 지금 수준으로 둔다.</p></div>
+      <div><h3>세 가지 상한</h3>
+        <p class="eq">고로 수명: x ≤ W</p>
+        <p class="eq">투자 자금: (k + n·g)(x − d) ≤ M − n·g<sub>d</sub>·d</p>
+        <p class="eq">연간 현금: g·(x − d) ≤ c − g<sub>d</sub>·d</p>
+        <p>이 상한을 지키면서 전환량 x를 가장 크게 하는 선형계획이다. 변수가 하나여서 답은 세 상한과 요구량 가운데 가장 작은 값이다.</p></div>
+      <div><h3>전환하지 못하는 양의 구분</h3>
+        <p>정해 둔 순서대로 조건을 적용해 줄어드는 양을 센다. 고로 수명, 다른 투자를 모두 멈췄을 때의 자금, 다른 투자를 지킬 때의 자금 순이다. 세 부분과 전환 가능량을 더하면 요구량이 된다.</p><p id="order-ex"></p></div>
+    </div>
+    <h3>기호</h3>
+    <div class="scroll"><table class="symbols"><thead><tr><th scope="col">기호</th><th scope="col">뜻</th><th scope="col">기준값</th><th scope="col">출처와 이유</th></tr></thead><tbody id="symbols"></tbody></table></div>
+    <h3>분석에서 제외한 것</h3>
+    <ul class="plain">
+      <li>회사의 점수와 순위.</li>
+      <li>비용 위험을 자본비용이나 금리로 바꾸는 계산.</li>
+      <li>시나리오의 확률.</li>
+      <li>생산량, 제품 구성, 스크랩 공급, 정책 지원의 변화.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <h2>입력 자료와 한계</h2>
+    <p>네 회사의 값은 공개 보고서에서 왔다. 설비비와 운영비 격차처럼 네 회사에 함께 쓰는 값의 출처는 계산 방법의 기호 표에 적었다. 회사와 고로는 기호로만 적었지만 수치를 흐리지 않았으므로, 업계를 아는 사람은 어느 회사인지 짐작할 수 있다. 이 도구는 방법을 보이려는 것이지 특정 회사를 평가해 공표하려는 것이 아니다.</p>
+    <div class="scroll" id="inputs-table"></div>
+    <h3>결론에 영향을 주는 한계</h3>
+    <dl class="limits">
+      <div><dt>다른 투자의 기준이 회사마다 다르다</dt><dd>N과 R은 여러 해 투자계획 전체, P와 Q는 해외 사업 한 건이다. 전환하지 못하는 양의 절반이 다른 투자 때문이라는 결과가 이 항목에 달려 있다. Q사의 비율은 이 금액이 16억 달러만 넘어도 낮아지고, P사는 82억 달러를 넘어야 낮아진다.</dd></div>
+      <div><dt>부채 여력의 기준이 회사마다 다르다</dt><dd>신용평가사의 등급 하향 기준이나 회사 스스로 정한 목표를 썼다. 가정에서 공통 한도(EBITDA의 5배)를 고르면 네 회사 가운데 셋의 결과가 달라진다.</dd></div>
+      <div><dt>요구량을 전부 고로 전환으로 센다</dt><dd>효율 개선, 스크랩 투입, 탄소 포집으로 줄이는 몫을 빼면 요구량과 못 하는 양이 모두 작아진다.</dd></div>
+      <div><dt>기준 가정은 수소 목표 가격을 쓴다</dt><dd id="lim-price"></dd></div>
+      <div><dt>고로 일부만 바꾸는 것도 센다</dt><dd id="lim-part"></dd></div>
+      <div><dt>표본이 네 회사다</dt><dd>방법은 다른 회사에도 쓸 수 있지만, 여기 나온 결과를 업계 전체로 넓혀 읽을 수 없다.</dd></div>
+      <div><dt>일부 고로의 개수 연도는 2차 자료다</dt><dd>Q와 R의 일부 고로는 회사 원문이 아니라 요약 자료에서 연도를 가져왔다.</dd></div>
+      <div><dt>벤치마크를 고로와 전기로로 나눠 썼다</dt><dd>값은 Transition Pathway Initiative(TPI) 철강 방법론 5판의 표 2.2와 같다. 다만 TPI의 기본 평가는 둘을 합친 벤치마크 하나를 쓴다. <span id="lim-bench"></span></dd></div>
+    </dl>
+    <h3>용어</h3>
+    <dl class="terms">
+      <div><dt>고로</dt><dd>철광석과 석탄으로 쇳물을 만드는 설비. 철강 배출의 대부분이 여기서 나온다.</dd></div>
+      <div><dt>개수와 가동 기간</dt><dd>고로 안쪽 벽돌을 새로 쌓는 공사가 개수다. 한 번 개수한 뒤 다음 개수까지가 가동 기간이다.</dd></div>
+      <div><dt>전환</dt><dd>고로 생산능력을 수소 직접환원이나 전기로 같은 저탄소 설비로 바꾸는 것.</dd></div>
+      <div><dt>배출집약도</dt><dd>조강 1톤을 만들 때 나오는 이산화탄소의 양(tCO₂/t).</dd></div>
+      <div><dt>여유 현금</dt><dd>영업활동 현금흐름에서 감가상각비를 뺀 값의 3년 평균.</dd></div>
+      <div><dt>운영비 격차</dt><dd>새 설비로 1톤을 만들 때 고로보다 더 드는 운영비.</dd></div>
+      <div><dt>EBITDA</dt><dd>이자, 세금, 감가상각비를 빼기 전의 이익. 빚을 얼마나 질 수 있는지 가늠하는 기준으로 쓴다.</dd></div>
+      <div><dt>벤치마크</dt><dd>감축 경로가 해마다 철강업에 허용하는 배출집약도.</dd></div>
+      <div><dt>탄소차액계약</dt><dd>탄소가격이 약속한 수준에 못 미치면 정부가 차액을 메워 주는 계약.</dd></div>
+    </dl>
+    <h3>재현</h3>
+    <p>계산은 공개 저장소의 Python 도구와 같다. 이 페이지의 계산식은 그 도구를 옮긴 것이며, 네 회사의 32,400조합 전부에서 두 결과가 일치하는지 시험한다. ‘조건을 하나 없앴을 때’와 ‘요구량을 채우는 데 모자라는 돈’은 이 페이지에서 더한 계산이다.</p>
+    <div class="code"><button type="button" class="ghost" data-copy="cmd">명령 복사</button><pre id="cmd">git clone https://github.com/PLANiT-Institute/cap_finance
+cd cap_finance/pathway-feasibility
+python -m pfr
+python run_all.py</pre></div>
+    <h3>문헌</h3>
+    <ul class="refs">
+      <li>PLANiT Institute (2026). What stops a steelmaker from following the pathway? Furnace life, finance and capital allocation in one unit. 작업 논문, 동료 심사 전. 이 도구의 바탕이 되는 원고다.</li>
+      <li>Dietz, S., Amin, A., Cho, H., Scheer, A. (2024). <a href="https://www.transitionpathwayinitiative.org/asset-library/methodologies/24-10-steel-methodology-v5.pdf">Carbon Performance assessment of steelmakers: note on methodology</a>, 5판. Transition Pathway Initiative Centre. 경로 벤치마크의 출처.</li>
+      <li>Vogl, V., Olsson, O., Nykvist, B. (2021). <a href="https://doi.org/10.1016/j.joule.2021.09.007">Phasing out the blast furnace to meet global climate targets</a>. Joule 5(10), 2646–2662. 세계 고로 가동 기간의 중앙값을 17년으로 보고했다.</li>
+      <li>Bachorz, C. 외 (2026). <a href="https://doi.org/10.1038/s41558-026-02635-8">Averting the steel carbon lock-in through strategic green investments</a>. Nature Climate Change 16, 681–689.</li>
+      <li>Hüttel, A., Lehner, J. (2024). <a href="https://ideas.repec.org/p/diw/diwwpp/dp2082.html">Revisiting investment costs for green steel</a>. DIW Discussion Paper 2082. 저탄소 철강 설비비와 회사 재무.</li>
+      <li>Jungehülsing, J. 외 (2026). <a href="https://econpapers.repec.org/RePEc:diw:diwwpp:dp2191">The “dirty self-hedge”</a>. DIW Discussion Paper 2191. 저탄소 설비의 운영비 위험.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p><b>PLANiT Institute</b> 플랜잇</p><p><a href="https://github.com/PLANiT-Institute/cap_finance/tree/main/pathway-feasibility">도구와 입력 자료(GitHub)</a> · GPL-3.0</p></div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="assets/data.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
