@@ -1,0 +1,80 @@
+{
+ "table1": {
+  "P": {
+   "firm": "P",
+   "required": 11.0790866569338,
+   "can_convert": 4.74201822600243,
+   "share": 0.42801526631571724,
+   "lost_furnace_life": 6.33706843093137,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "N": {
+   "firm": "N",
+   "required": 11.742445230877447,
+   "can_convert": 2.9,
+   "share": 0.24696730050520313,
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 8.842445230877447
+  },
+  "Q": {
+   "firm": "Q",
+   "required": 5.166631111981136,
+   "can_convert": 1.3347026102534811,
+   "share": 0.25833131518880426,
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 3.831928501727655,
+   "lost_allocation": 0.0
+  },
+  "R": {
+   "firm": "R",
+   "required": 8.055169720031031,
+   "can_convert": 2.192968291129469,
+   "share": 0.2722435860880931,
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 2.738833307245006,
+   "lost_allocation": 3.1233681216565565
+  }
+ },
+ "total": {
+  "required": 36.04333271982341,
+  "can_convert": 11.16968912738538,
+  "lost_furnace_life": 6.33706843093137,
+  "lost_financial_capacity": 6.5707618089726605,
+  "lost_allocation": 11.965813352534003,
+  "share": 0.30989612459566435
+ },
+ "robustness": {
+  "sets": 32400,
+  "reach": {
+   "P": 0.009660493827160494,
+   "N": 0.19611111111111112,
+   "Q": 0.0,
+   "R": 0.03895061728395062
+  },
+  "same_binding": {
+   "P": 0.654074074074074,
+   "N": 0.810679012345679,
+   "Q": 0.4680246913580247,
+   "R": 0.7509259259259259
+  },
+  "same_order": 0.002962962962962963
+ },
+ "backtest": {
+  "17": {
+   "due": 22,
+   "due_event": 15,
+   "young": 12,
+   "young_event": 2,
+   "p": 0.005218358562654157
+  },
+  "20": {
+   "due": 16,
+   "due_event": 12,
+   "young": 18,
+   "young_event": 5,
+   "p": 0.007459590161702603
+  }
+ }
+}

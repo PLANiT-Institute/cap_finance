@@ -1,0 +1,23 @@
+{
+ "note": "An invented firm with round numbers, to show the fields. Replace every value. Money in billion USD, steel in Mt crude steel per year, emissions in MtCO2 per year. See DATA.md for each field.",
+ "firm": {
+  "country": "JP",
+  "steel_Mt": 20.0,
+  "emissions_Mt": 40.0,
+  "bf_share_2020": 0.9,
+  "bf_steel_Mt": 18.0,
+  "cut_t_per_t": 1.9,
+  "debt_room_own": 2.0,
+  "debt_room_common5": 3.0,
+  "free_cash_per_year": 1.0,
+  "other_announced_investment": 3.0,
+  "already_financed_Mt": 1.5,
+  "country_gap_usd_per_t": 200.0,
+  "furnaces": [
+   {"unit": "X1", "last_relining": 2009, "announced_stop": null, "share": 0.25},
+   {"unit": "X2", "last_relining": 2012, "announced_stop": null, "share": 0.25},
+   {"unit": "X3", "last_relining": 2018, "announced_stop": 2030, "share": 0.2},
+   {"unit": "X4", "last_relining": 2021, "announced_stop": null, "share": 0.3}
+  ]
+ }
+}

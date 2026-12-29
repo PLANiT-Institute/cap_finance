@@ -1,0 +1,105 @@
+# Pathway feasibility for blast-furnace steelmakers
+
+A sector pathway tells a steelmaker how far its emission intensity should fall by a given year. This tool asks a narrower question: of the blast-furnace capacity the pathway requires the company to convert by that year, how much can it convert
+
+1. without scrapping a furnace before its campaign ends,
+2. within the money it can raise, and
+3. while keeping its other announced investments?
+
+The answer is a tonnage and a share of the requirement, together with the condition that stops the company first. All three conditions are measured in the same unit (million tonnes of steel capacity), so they can be compared directly.
+
+This is research code that accompanies a working paper from PLANiT Institute, "What stops a steelmaker from following the pathway? Furnace life, finance and capital allocation in one unit" (2026, not yet peer reviewed).
+
+## Quick start
+
+Python 3.8 or later. Nothing to install.
+
+    python -m pfr                                   # the four bundled firms
+    python -m pfr evaluate data/template_firm.json  # one firm from a file
+    python run_all.py                               # reproduce every number and compare with expected/
+    python -m unittest discover -s tests            # tests
+
+Run the commands from this folder.
+
+## Evaluate a firm of your own
+
+Copy `data/template_firm.json`, replace the values (`DATA.md` explains each field and where to find it), and run
+
+    python -m pfr evaluate my_firm.json --sensitivity
+
+The output gives the required conversion, the three limits, the feasible conversion, what stops the firm first, and how the result moves when one assumption at a time is changed. Every assumption has a command-line switch; `python -m pfr --help` lists them.
+
+From Python:
+
+    from pfr import load_inputs, decompose
+    inputs = load_inputs()
+    firm = {...}                      # the same fields as the template
+    print(decompose(firm, inputs, life=18, T=2033))
+
+## What it says about the four bundled firms
+
+<!-- results:start -->
+Base assumptions: below-2°C pathway, horizon 2033, 20-year furnace campaign. Tonnages are Mt of blast-furnace steel capacity; intensities are tCO2 per tonne of steel.
+
+| Firm | Required | Can convert | Share | Not converted: furnace life | financial capacity | allocation | Intensity today → reachable (pathway asks) |
+|---|---|---|---|---|---|---|---|
+| P | 11.1 | 4.7 | 43% | 6.3 | 0.0 | 0.0 | 2.02 → 1.77 (1.43) |
+| N | 11.7 | 2.9 | 25% | 0.0 | 0.0 | 8.8 | 1.85 → 1.71 (1.28) |
+| Q | 5.2 | 1.3 | 26% | 0.0 | 3.8 | 0.0 | 1.58 → 1.43 (0.99) |
+| R | 8.1 | 2.2 | 27% | 0.0 | 2.7 | 3.1 | 2.20 → 1.99 (1.43) |
+| All | 36.0 | 11.2 | 31% | 6.3 | 6.6 | 12.0 | |
+
+Together the four firms can convert 11.2 of the 36.0 Mt the pathway requires (31%). Of the 24.9 Mt they cannot, 48% is held back by allocation, 26% by financial capacity and 25% by furnace life.
+
+Across 32,400 assumption sets per firm (`python -m pfr robustness`), the requirement is reached in 1.0% of sets for P, 19.6% for N, 0.0% for Q and 3.9% for R, and the four firms keep their base ordering in 0.3% of sets.
+
+Backtest: 15 of 22 furnaces past a 17-year campaign were relined or closed between 2020 and 2026, against 2 of 12 younger ones (one-sided Fisher exact p = 0.005).
+<!-- results:end -->
+
+## How to read the result
+
+- The share is not a score and the firms are not ranked. Across the assumption sets the ordering of the four firms almost never stays the same, and each of them is stopped by a different condition. What carries information is which condition binds and by how much.
+- The split of the shortfall follows a fixed order: furnace life first, then financial capacity, then allocation. A different order would move tonnes between the last two columns.
+- Conversion that a company has already announced and financed is counted as delivered.
+
+## What has been checked, and what has not
+
+- The furnace-life condition was tested on past decisions. Of the furnaces running in January 2020, those past a 17-year campaign were relined or closed by the end of 2026 far more often than younger ones (`python -m pfr backtest`).
+- The two money conditions could not be tested this way: no furnace in the sample was replaced by a low-carbon plant in that period.
+- `run_all.py` reproduces the stored results exactly, and the tests check that every assumption moves the result in the direction it should.
+
+## Limits
+
+- Four firms. The method is general; the evidence is not.
+- "Other announced investment" is measured on different bases: the whole multi-year plan for N and R, one overseas project for P and Q. The weight of allocation in the total rests on this.
+- Debt ceilings are company-specific (a rating-agency downgrade trigger or the company's own target). `--room common` applies one common ceiling instead and changes the picture for three of the four firms.
+- The requirement counts the whole distance to the pathway as blast-furnace conversion. Efficiency gains and scrap charging would lower it.
+- Some furnace relining dates for Q and R come from secondary summaries.
+- Benchmark intensities were transcribed from the Transition Pathway Initiative's methodology note for the sector (version 5.0). Check them against the source before reusing them.
+- The cost-risk appendix of the paper uses simulated cost paths from a separate model run. They are not in this folder.
+
+## Names
+
+Firms carry labels (P, N, Q, R) and furnaces carry codes. The inputs come from public reports, so a reader who knows the industry can work out which firm is which. The labels are there because the tool is about a method, not a rating of named companies. `tools/check_names.py` checks that no company or plant name enters the folder.
+
+## Files
+
+| Path | What |
+|---|---|
+| `pfr/core.py` | the method: requirement, three limits, the programme, the split |
+| `pfr/report.py` | Table 1, robustness shares, furnace backtest |
+| `pfr/__main__.py` | command line |
+| `data/inputs.json` | benchmarks, costs, four labelled firms, furnaces for the backtest |
+| `data/template_firm.json` | an invented firm to copy and fill in |
+| `expected/` | stored results that `run_all.py` and the tests compare against |
+| `tests/` | reproduction, arithmetic, direction of every assumption, own-firm input, name check |
+| `tools/check_names.py` | name check |
+| `METHOD.md`, `DATA.md` | the method and the inputs in full |
+
+## Licence
+
+GNU General Public License v3.0, the licence of this repository (see `LICENSE`).
+
+## Questions and corrections
+
+Please open an issue in this repository.
