@@ -1,0 +1,1 @@
+`PathwaySansKR.woff2`는 Pretendard(저작권 길형진, `OFL-Pretendard.txt` 참고)에서 이 페이지에 쓰는 글자만 남긴 파일이다. SIL Open Font License 1.1을 따르며 저장소의 GPL은 적용되지 않는다. 라이선스가 원래 이름을 원본에만 허용하므로 이름을 바꿨다. `../../build_font.py`로 만든다.
