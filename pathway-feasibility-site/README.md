@@ -20,9 +20,14 @@
 
 ## 입력값이 바뀌었을 때
 
+영어 사이트와 이 사이트는 입력값을 각자 담고 있으므로 함께 갱신한다.
+
     python build_data.py
     node tests/parity.mjs
     node tests/page.mjs
+    cd ../pathway-feasibility
+    python tools/build_site_data.py
+    python -m unittest discover -s tests
 
 `tests/page.mjs`에는 `playwright` 패키지와 Chromium이 필요하다. 나머지는 Python 3.8 이상과 Node.js 18 이상이면 된다.
 
