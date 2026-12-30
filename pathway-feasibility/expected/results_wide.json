@@ -1,0 +1,263 @@
+{
+ "table": {
+  "P": {
+   "firm": "P",
+   "required": 11.0790866569338,
+   "limit_furnace_life": 4.74201822600243,
+   "limit_funds_all": 8.167506816250102,
+   "limit_funds_kept": 8.167506816250102,
+   "can_convert": 4.74201822600243,
+   "share": 0.42801526631571724,
+   "binding": "furnace life",
+   "lost_furnace_life": 6.33706843093137,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "N": {
+   "firm": "N",
+   "required": 11.742445230877447,
+   "limit_furnace_life": 26.39303293037049,
+   "limit_funds_all": 15.885922239590723,
+   "limit_funds_kept": 10.261903417341685,
+   "can_convert": 10.261903417341685,
+   "share": 0.8739153741468948,
+   "binding": "allocation",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 1.480541813535762
+  },
+  "Q": {
+   "firm": "Q",
+   "required": 5.166631111981136,
+   "limit_furnace_life": 11.5653258588,
+   "limit_funds_all": 1.3347026102534811,
+   "limit_funds_kept": 1.3347026102534811,
+   "can_convert": 1.3347026102534811,
+   "share": 0.25833131518880426,
+   "binding": "financial capacity",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 3.831928501727655,
+   "lost_allocation": 0.0
+  },
+  "R": {
+   "firm": "R",
+   "required": 8.055169720031031,
+   "limit_furnace_life": 14.964872252104772,
+   "limit_funds_all": 5.7123240813775045,
+   "limit_funds_kept": 4.528633706729494,
+   "can_convert": 4.528633706729494,
+   "share": 0.562202146463532,
+   "binding": "financial capacity",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 2.342845638653527,
+   "lost_allocation": 1.1836903746480107
+  },
+  "A": {
+   "firm": "A",
+   "required": 4.454627661955596,
+   "limit_furnace_life": 5.127849364791288,
+   "limit_funds_all": 2.0561391549819863,
+   "limit_funds_kept": 2.0561391549819863,
+   "can_convert": 2.0561391549819863,
+   "share": 0.4615737410653385,
+   "binding": "financial capacity",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 2.3984885069736093,
+   "lost_allocation": 0.0
+  },
+  "B": {
+   "firm": "B",
+   "required": 3.1982142156862747,
+   "limit_furnace_life": 3.092150943396226,
+   "limit_funds_all": 2.022512905180624,
+   "limit_funds_kept": 2.022512905180624,
+   "can_convert": 2.022512905180624,
+   "share": 0.6323881919043475,
+   "binding": "financial capacity",
+   "lost_furnace_life": 0.10606327229004853,
+   "lost_financial_capacity": 1.069638038215602,
+   "lost_allocation": 0.0
+  },
+  "C": {
+   "firm": "C",
+   "required": 2.225207865168539,
+   "limit_furnace_life": 2.3,
+   "limit_funds_all": 2.3,
+   "limit_funds_kept": 2.3,
+   "can_convert": 2.225207865168539,
+   "share": 1.0,
+   "binding": "none",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "D": {
+   "firm": "D",
+   "required": 1.8904504018223254,
+   "limit_furnace_life": 6.148088200455581,
+   "limit_funds_all": 0.0,
+   "limit_funds_kept": 0.0,
+   "can_convert": 0.0,
+   "share": 0.0,
+   "binding": "financial capacity",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 1.8904504018223254,
+   "lost_allocation": 0.0
+  },
+  "E": {
+   "firm": "E",
+   "required": 16.543998039215687,
+   "limit_furnace_life": 12.749119656840739,
+   "limit_funds_all": 18.754881242864126,
+   "limit_funds_kept": 17.61372285669927,
+   "can_convert": 12.749119656840739,
+   "share": 0.7706190261036289,
+   "binding": "furnace life",
+   "lost_furnace_life": 3.7948783823749483,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "F": {
+   "firm": "F",
+   "required": 1.4454759383511429,
+   "limit_furnace_life": 4.880234,
+   "limit_funds_all": 1.9,
+   "limit_funds_kept": 1.9,
+   "can_convert": 1.4454759383511429,
+   "share": 1.0,
+   "binding": "none",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "G": {
+   "firm": "G",
+   "required": 1.719402,
+   "limit_furnace_life": 0.0,
+   "limit_funds_all": 2.6689653507198905,
+   "limit_funds_kept": 2.6689653507198905,
+   "can_convert": 0.0,
+   "share": 0.0,
+   "binding": "furnace life",
+   "lost_furnace_life": 1.719402,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "H": {
+   "firm": "H",
+   "required": 1.639739836038877,
+   "limit_furnace_life": 2.67145,
+   "limit_funds_all": 5.014538043857631,
+   "limit_funds_kept": 5.014538043857631,
+   "can_convert": 1.639739836038877,
+   "share": 1.0,
+   "binding": "none",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  },
+  "I": {
+   "firm": "I",
+   "required": 1.2512364929152011,
+   "limit_furnace_life": 5.077717375093214,
+   "limit_funds_all": 8.563040181186707,
+   "limit_funds_kept": 8.563040181186707,
+   "can_convert": 1.2512364929152011,
+   "share": 1.0,
+   "binding": "none",
+   "lost_furnace_life": 0.0,
+   "lost_financial_capacity": 0.0,
+   "lost_allocation": 0.0
+  }
+ },
+ "total": {
+  "required": 70.41168517097705,
+  "can_convert": 44.2566898098042,
+  "lost_furnace_life": 11.957412085596367,
+  "lost_financial_capacity": 11.533351087392719,
+  "lost_allocation": 2.6642321881837727,
+  "share": 0.6285418350993585
+ },
+ "cases": {
+  "base": {
+   "required": 70.41168517097705,
+   "can_convert": 44.2566898098042,
+   "lost_furnace_life": 11.957412085596367,
+   "lost_financial_capacity": 11.533351087392719,
+   "lost_allocation": 2.6642321881837727,
+   "share": 0.6285418350993585
+  },
+  "unknown campaign start counted as due": {
+   "required": 70.41168517097705,
+   "can_convert": 48.05156819217915,
+   "lost_furnace_life": 8.162533703221419,
+   "lost_financial_capacity": 11.533351087392719,
+   "lost_allocation": 2.6642321881837727,
+   "share": 0.6824374118514279
+  },
+  "no other investment": {
+   "required": 70.41168517097705,
+   "can_convert": 46.920921997987975,
+   "lost_furnace_life": 11.957412085596367,
+   "lost_financial_capacity": 11.533351087392719,
+   "lost_allocation": 0.0,
+   "share": 0.6663797618825956
+  },
+  "no allowance credit": {
+   "required": 70.41168517097705,
+   "can_convert": 41.67118302176689,
+   "lost_furnace_life": 11.957412085596367,
+   "lost_financial_capacity": 14.118857875430027,
+   "lost_allocation": 2.6642321881837727,
+   "share": 0.5918219812603394
+  },
+  "1.5C benchmark": {
+   "required": 122.59041990874832,
+   "can_convert": 47.790034543481624,
+   "lost_furnace_life": 38.91443830791418,
+   "lost_financial_capacity": 29.078237860455463,
+   "lost_allocation": 6.807709196897049,
+   "share": 0.3898349853035394
+  },
+  "target year 2030": {
+   "required": 45.74919813324397,
+   "can_convert": 30.976765042274263,
+   "lost_furnace_life": 5.738337875299456,
+   "lost_financial_capacity": 4.90643741972505,
+   "lost_allocation": 4.127657795945203,
+   "share": 0.6770996281083401
+  },
+  "target year 2035": {
+   "required": 87.06572581116664,
+   "can_convert": 51.00530938688963,
+   "lost_furnace_life": 17.508373415507116,
+   "lost_financial_capacity": 15.92457578011572,
+   "lost_allocation": 2.6274672286541723,
+   "share": 0.585825351040121
+  },
+  "furnace campaign 15 years": {
+   "required": 70.41168517097705,
+   "can_convert": 50.95744519640081,
+   "lost_furnace_life": 2.239013586026006,
+   "lost_financial_capacity": 14.550994200366466,
+   "lost_allocation": 2.6642321881837727,
+   "share": 0.7237072237749101
+  },
+  "furnace campaign 25 years": {
+   "required": 70.41168517097705,
+   "can_convert": 40.14051765885668,
+   "lost_furnace_life": 22.304001245245146,
+   "lost_financial_capacity": 5.302934078691455,
+   "lost_allocation": 2.6642321881837727,
+   "share": 0.570083183798052
+  },
+  "no conversion counted as already financed": {
+   "required": 70.41168517097705,
+   "can_convert": 38.04574479390059,
+   "lost_furnace_life": 12.26509417756903,
+   "lost_financial_capacity": 13.677970253305912,
+   "lost_allocation": 6.42287594620153,
+   "share": 0.5403328254609455
+  }
+ }
+}

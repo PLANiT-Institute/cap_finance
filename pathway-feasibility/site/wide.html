@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathway feasibility: thirteen steelmakers on the same rules</title>
+<meta name="description" content="Thirteen blast-furnace steelmakers measured the same way: how much of the conversion a sector pathway requires can each deliver, and what stops it first?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<a class="brand" href="index.html"><b>PLANiT</b><span>Pathway feasibility</span></a>
+<nav aria-label="Sections">
+<a href="index.html">Four firms</a>
+<a href="wide.html" aria-current="page">Thirteen firms</a>
+<a href="your-firm.html">Your firm</a>
+<a href="method.html">Method and data</a>
+<a href="https://github.com/PLANiT-Institute/cap_finance/tree/main/pathway-feasibility">Code on GitHub</a>
+</nav>
+</header>
+
+<main>
+<section class="lead small">
+<h1>Thirteen steelmakers on the same rules</h1>
+<p>The four firms of the first page are joined here by nine more blast-furnace steelmakers from Europe, East Asia, North America and Oceania. All thirteen are measured the same way: one debt ceiling, recent capital spending in place of announced plans, and the carbon price each firm faces.</p>
+</section>
+
+<noscript><p class="note">This page computes the figure in your browser and needs JavaScript. The numbers are also in the README of the code on GitHub.</p></noscript>
+
+<section class="figure" id="firms" aria-labelledby="fig-title">
+<div class="fig-head">
+<div>
+<h2 id="fig-title">Required conversion and what each condition holds back</h2>
+<p class="sub">Blast-furnace steel capacity to convert, in Mt. Each strip that leaves the band is capacity one condition holds back.</p>
+</div>
+<ul class="key" aria-label="Colours">
+<li><span class="sw can"></span>can convert</li>
+<li><span class="sw furnace"></span>1 furnace life</li>
+<li><span class="sw money"></span>2 money it can raise</li>
+<li><span class="sw plans"></span>3 other investment</li>
+</ul>
+</div>
+<div class="rows" id="rows"></div>
+<div class="controls" id="controls">
+<fieldset><legend>Furnace campaign length, years</legend><div class="seg" data-key="life">
+<button type="button" data-value="15">15</button><button type="button" data-value="17">17</button><button type="button" data-value="20">20</button><button type="button" data-value="22">22</button><button type="button" data-value="25">25</button></div></fieldset>
+<fieldset><legend>Pathway</legend><div class="seg" data-key="pathway">
+<button type="button" data-value="Below 2C">Below 2°C</button><button type="button" data-value="1.5C">1.5°C</button></div></fieldset>
+<fieldset><legend>Year the pathway is to be met</legend><div class="seg" data-key="T">
+<button type="button" data-value="2030">2030</button><button type="button" data-value="2033">2033</button><button type="button" data-value="2035">2035</button></div></fieldset>
+<fieldset><legend>Other investment kept</legend><div class="seg" data-key="commit">
+<button type="button" data-value="1">All</button><button type="button" data-value="0.5">Half</button><button type="button" data-value="0">None</button></div></fieldset>
+<fieldset><legend>Plants already being built</legend><div class="seg" data-key="financed">
+<button type="button" data-value="1">Counted</button><button type="button" data-value="0">Left out</button></div></fieldset>
+<fieldset><legend>Furnaces with no known relining date</legend><div class="seg" data-key="unknown_due">
+<button type="button" data-value="0">Not due</button><button type="button" data-value="1">Due</button></div></fieldset>
+</div>
+<p class="note" id="note"></p>
+</section>
+
+<section class="block" id="table">
+<h2>The same result as a table</h2>
+<p>Tonnages are Mt of blast-furnace steel capacity under the settings chosen above.</p>
+<div class="scroll">
+<table class="grid">
+<thead><tr><th scope="col">Firm</th><th scope="col">Region</th><th scope="col">Required</th><th scope="col">Furnaces due</th><th scope="col">Funds would pay for, nothing else financed</th><th scope="col">Funds left after other investment</th><th scope="col">Can convert</th><th scope="col">Share</th><th scope="col">Stops first</th></tr></thead>
+<tbody id="t-body"></tbody>
+</table>
+</div>
+</section>
+
+<section class="block" id="rules">
+<h2>What is measured differently from the first page</h2>
+<p>Firms P, N, Q and R appear on both pages with the same furnaces, output and emissions. Only the three money items below change, and for two of the four that changes the answer: measured by their own debt ceilings and announced plans they are stopped by investment promised elsewhere, and measured by the common rules much less so. Which measure is used should always be stated.</p>
+<ol class="steps">
+<li><div class="n">1</div><h3>Debt room</h3>Five times average earnings before interest, tax and depreciation, less gross debt, for every firm. The first page uses each firm's own ceiling.</li>
+<li><div class="n">2</div><h3>Other investment</h3>Capital spending above depreciation at its recent pace, continued to the target year. The first page uses what each firm has announced.</li>
+<li><div class="n">3</div><h3>Carbon price</h3>Where a firm pays for emission allowances, the value of the allowances it would save is taken off the yearly cost gap of the new plant.</li>
+</ol>
+</section>
+
+<section class="pair">
+<div>
+<h2>Why some firms pass</h2>
+<p>The firms that can convert all that is required are firms with low-carbon plants already being built. Set "Plants already being built" to "Left out" to see how much of the result rests on decisions that have been taken.</p>
+</div>
+<div>
+<h2>How far to trust one firm's number</h2>
+<p>Nine of the thirteen firms were added from public trackers and annual reports, and some of their inputs are estimates. The total is steadier than any single row. The inputs and their quality grades are in the data file on GitHub.</p>
+<a class="button" href="method.html">Method and data</a>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<p>Firms carry labels, not names. The inputs come from public reports, so a reader who knows the industry can work out which firm is which. The labels are there because this is a method, not a rating of named companies.</p>
+<p>Working paper, PLANiT Institute, 2026, not yet peer reviewed. Code and data under GPL-3.0.</p>
+</footer>
+
+</div>
+<script src="data_wide.js"></script>
+<script src="wide.js"></script>
+<script src="figure.js"></script>
+<script src="wide-app.js"></script>
+</body>
+</html>

@@ -46,3 +46,25 @@ Firms are P, N, Q and R; furnaces carry codes. Nothing in this folder names a co
 ## Not included
 
 Raw source documents, the facility-level cost model, and the simulated cost paths used in the paper's cost-risk appendix.
+
+## data/inputs_wide.json
+
+Thirteen firms on common rules. Firms P, N, Q and R repeat the physical data and furnaces of `data/inputs.json`. The other nine were compiled from the plant pages of a public steel-plant tracker (furnaces: capacity, latest relining, announced stop) and from the firms' annual, financial and sustainability reports (output, emissions, earnings, debt, cash flow, capital spending), converted to US dollars at 2025 average exchange rates.
+
+| Field | Meaning |
+|---|---|
+| `region` | Broad region of the firm's blast furnaces |
+| `steel_Mt`, `emissions_Mt` | Crude steel and scope 1 and 2 emissions, latest year |
+| `bf_share_2020`, `bf_steel_Mt` | Share of the blast-furnace route in 2020 (the current mix where 2020 is not reported) and blast-furnace steel now |
+| `cut_t_per_t` | Emissions cut per tonne converted: blast-furnace-route intensity less 0.20 t, kept between 1.40 and 2.04; firm-specific for P, N, Q and R |
+| `debt_room` | Five times average EBITDA less gross debt, billion USD (negative means above the ceiling) |
+| `free_cash_per_year` | Operating cash flow less depreciation, billion USD a year |
+| `other_investment` | Capital spending above depreciation over the seven years to 2033, billion USD |
+| `already_financed_Mt` | Low-carbon capacity under construction or approved by the board |
+| `allowance_credit_usd_per_t` | Value of emission allowances saved per tonne converted |
+| `weakest_grade` | Lowest quality grade among the firm's inputs: A company report or official statistic, B public tracker, C secondary source or different basis, D estimate |
+| `furnaces[].campaign_start` | Year of the latest relining, or of first start if after 2000; `null` where neither is known |
+| `furnaces[].announced_stop` | Announced year of closure, or `null` |
+| `furnaces[].share` | The furnace's share of the firm's blast-furnace capacity |
+
+Known weaknesses: emissions of four firms and output of two were built from partial information; two firms report as diversified groups; the tracker records only the latest relining and may record partial repairs; announced stops are plans.

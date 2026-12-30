@@ -74,3 +74,18 @@ The robustness run takes every combination: 32,400 sets per firm. For firms in K
 ## Validation
 
 The furnace-life condition has a testable implication: furnaces past their campaign length should be the ones that get relined or closed. `python -m pfr backtest` compares furnaces that were running in January 2020 by whether their campaign length had passed by the end of 2026, with a one-sided Fisher exact test. The money conditions have no comparable test in this sample.
+
+## Common rules for thirteen firms
+
+`pfr/wide.py` solves the same programme for thirteen firms with inputs measured one way for all of them.
+
+- Debt room is five times average earnings before interest, tax, depreciation and amortisation, less gross debt. A firm above that ceiling has none. The ceiling is a convention; it ignores cash holdings and differences in credit quality.
+- Free cash is operating cash flow less depreciation, averaged over the two or three latest years.
+- Other investment is capital spending above depreciation at its recent pace, continued to the target year. Where a firm reports conversion spending separately it is taken out; where it does not, other investment is overstated.
+- The running-cost gap of new conversion is the hydrogen route at target prices, less the value of emission allowances saved where the firm faces a carbon price (`allowance_credit_usd_per_t` in the firm record). The gap itself was computed with one country's prices for power and hydrogen and is applied to all firms.
+- An announced stop takes precedence over the campaign rule in both directions: a furnace with a stop announced for a year after the target year is not counted, even if its campaign would end earlier.
+- A furnace whose campaign start is unknown is not counted as due (`unknown_due=True` counts it).
+- Conversion that is already financed is taken as delivered, also where it exceeds the capacity of the furnaces that fall due.
+- "Stops first" is furnace life when the furnaces due are no more than the funds would pay for; otherwise it is the larger of the two money parts of the shortfall.
+
+The split of the shortfall is the same as for the four firms: furnace life first, then financial capacity with other investment set aside, then allocation.

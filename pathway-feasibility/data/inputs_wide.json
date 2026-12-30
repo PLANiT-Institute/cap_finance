@@ -1,0 +1,689 @@
+{
+ "note": "Inputs for thirteen blast-furnace steelmakers on common rules. Firms carry labels, not names; furnaces carry codes. Money in billion USD, tonnes in Mt crude steel, intensities in tCO2 per tonne. Firms P, N, Q and R are the four firms of inputs.json with the same physical data and furnaces; their money items follow the common rules here.",
+ "rules": {
+  "debt_room": "five times average EBITDA less gross debt",
+  "free_cash": "operating cash flow less depreciation, average of the two or three latest years",
+  "other_investment": "capital spending above depreciation at its recent pace for seven years, less conversion spending where reported separately",
+  "cut_t_per_t": "blast-furnace-route intensity less 0.20 t, between 1.40 and 2.04; firm-specific for P, N, Q and R",
+  "campaign_start": "last relining, or first start if after 2000; null where neither is known",
+  "grades": "A company report or official statistic, B public tracker, C secondary source or different basis, D estimate"
+ },
+ "firms": {
+  "P": {
+   "region": "East Asia",
+   "steel_Mt": 34.537,
+   "emissions_Mt": 69.846,
+   "bf_share_2020": 1.0,
+   "bf_steel_Mt": 31.59946658566221,
+   "cut_t_per_t": 1.8434329139593841,
+   "debt_room": 10.939285714285715,
+   "free_cash_per_year": 1.2159138683626185,
+   "other_investment": 3.063490184719999,
+   "already_financed_Mt": 2.5,
+   "allowance_credit_usd_per_t": 34.559070642857144,
+   "weakest_grade": "B",
+   "furnaces": [
+    {
+     "unit": "P-01",
+     "campaign_start": 2013,
+     "announced_stop": null,
+     "share": 0.150066401062417
+    },
+    {
+     "unit": "P-02",
+     "campaign_start": 2027,
+     "announced_stop": null,
+     "share": 0.11952191235059761
+    },
+    {
+     "unit": "P-03",
+     "campaign_start": 2020,
+     "announced_stop": null,
+     "share": 0.12217795484727756
+    },
+    {
+     "unit": "P-04",
+     "campaign_start": 2022,
+     "announced_stop": null,
+     "share": 0.13280212483399734
+    },
+    {
+     "unit": "P-05",
+     "campaign_start": 2016,
+     "announced_stop": null,
+     "share": 0.13280212483399734
+    },
+    {
+     "unit": "P-06",
+     "campaign_start": 2015,
+     "announced_stop": null,
+     "share": 0.06108897742363878
+    },
+    {
+     "unit": "P-07",
+     "campaign_start": 2017,
+     "announced_stop": null,
+     "share": 0.1407702523240372
+    },
+    {
+     "unit": "P-08",
+     "campaign_start": 2024,
+     "announced_stop": null,
+     "share": 0.1407702523240372
+    }
+   ]
+  },
+  "N": {
+   "region": "East Asia",
+   "steel_Mt": 38.709,
+   "emissions_Mt": 71.795,
+   "bf_share_2020": 0.8760865170810592,
+   "bf_steel_Mt": 34.25,
+   "cut_t_per_t": 1.879265025750203,
+   "debt_room": 3.1625688888888908,
+   "free_cash_per_year": 3.0745111111111103,
+   "other_investment": 10.292380000000001,
+   "already_financed_Mt": 2.9,
+   "allowance_credit_usd_per_t": 0.0,
+   "weakest_grade": "B",
+   "furnaces": [
+    {
+     "unit": "N-01",
+     "campaign_start": 2020,
+     "announced_stop": null,
+     "share": 0.062071380027596434
+    },
+    {
+     "unit": "N-02",
+     "campaign_start": 2004,
+     "announced_stop": null,
+     "share": 0.11059167576250592
+    },
+    {
+     "unit": "N-03",
+     "campaign_start": 2012,
+     "announced_stop": null,
+     "share": 0.09267458862779826
+    },
+    {
+     "unit": "N-04",
+     "campaign_start": 2003,
+     "announced_stop": null,
+     "share": 0.11440163107275984
+    },
+    {
+     "unit": "N-05",
+     "campaign_start": 2007,
+     "announced_stop": null,
+     "share": 0.11209506353357909
+    },
+    {
+     "unit": "N-06",
+     "campaign_start": 2022,
+     "announced_stop": null,
+     "share": 0.0911300121506683
+    },
+    {
+     "unit": "N-07",
+     "campaign_start": 2019,
+     "announced_stop": null,
+     "share": 0.07619910620507857
+    },
+    {
+     "unit": "N-08",
+     "campaign_start": 2014,
+     "announced_stop": 2030,
+     "share": 0.10297176514199806
+    },
+    {
+     "unit": "N-09",
+     "campaign_start": 2009,
+     "announced_stop": null,
+     "share": 0.11893238873900776
+    },
+    {
+     "unit": "N-10",
+     "campaign_start": 2004,
+     "announced_stop": null,
+     "share": 0.11893238873900776
+    }
+   ]
+  },
+  "Q": {
+   "region": "East Asia",
+   "steel_Mt": 17.682,
+   "emissions_Mt": 28.012,
+   "bf_share_2020": 0.6265638564060665,
+   "bf_steel_Mt": 11.5653258588,
+   "cut_t_per_t": 2.033688177376955,
+   "debt_room": 1.274911233299625,
+   "free_cash_per_year": 0.23304629085571404,
+   "other_investment": 0.0,
+   "already_financed_Mt": 0.0,
+   "allowance_credit_usd_per_t": 34.559070642857144,
+   "weakest_grade": "B",
+   "furnaces": [
+    {
+     "unit": "Q-01",
+     "campaign_start": 2010,
+     "announced_stop": null,
+     "share": 0.3333333333333333
+    },
+    {
+     "unit": "Q-02",
+     "campaign_start": 2010,
+     "announced_stop": null,
+     "share": 0.3333333333333333
+    },
+    {
+     "unit": "Q-03",
+     "campaign_start": 2013,
+     "announced_stop": null,
+     "share": 0.3333333333333333
+    }
+   ]
+  },
+  "R": {
+   "region": "East Asia",
+   "steel_Mt": 21.37,
+   "emissions_Mt": 47.0,
+   "bf_share_2020": 1.0,
+   "bf_steel_Mt": 21.37,
+   "cut_t_per_t": 2.0383841148832733,
+   "debt_room": 2.2124444444444435,
+   "free_cash_per_year": 0.9575555555555552,
+   "other_investment": 3.654,
+   "already_financed_Mt": 2.0,
+   "allowance_credit_usd_per_t": 0.0,
+   "weakest_grade": "B",
+   "furnaces": [
+    {
+     "unit": "R-01",
+     "campaign_start": 2023,
+     "announced_stop": null,
+     "share": 0.15063727782974742
+    },
+    {
+     "unit": "R-02",
+     "campaign_start": 2003,
+     "announced_stop": 2028,
+     "share": 0.11985500467726848
+    },
+    {
+     "unit": "R-03",
+     "campaign_start": 2010,
+     "announced_stop": null,
+     "share": 0.14777245088868102
+    },
+    {
+     "unit": "R-04",
+     "campaign_start": 2021,
+     "announced_stop": null,
+     "share": 0.14908793264733397
+    },
+    {
+     "unit": "R-05",
+     "campaign_start": 2011,
+     "announced_stop": null,
+     "share": 0.12570159027128158
+    },
+    {
+     "unit": "R-06",
+     "campaign_start": 2006,
+     "announced_stop": 2027,
+     "share": 0.1461646398503274
+    },
+    {
+     "unit": "R-07",
+     "campaign_start": 2005,
+     "announced_stop": null,
+     "share": 0.16078110383536015
+    }
+   ]
+  },
+  "A": {
+   "region": "East Asia",
+   "steel_Mt": 11.570161524500907,
+   "emissions_Mt": 25.473544464609798,
+   "bf_share_2020": 1.0,
+   "bf_steel_Mt": 11.570161524500907,
+   "cut_t_per_t": 2.001658499811534,
+   "debt_room": -5.9833477716815855,
+   "free_cash_per_year": 0.5375557480668656,
+   "other_investment": 0.0,
+   "already_financed_Mt": 0.0,
+   "allowance_credit_usd_per_t": 0.0,
+   "weakest_grade": "D",
+   "furnaces": [
+    {
+     "unit": "A-01",
+     "campaign_start": 2015,
+     "announced_stop": 2030,
+     "share": 0.13108614232209737
+    },
+    {
+     "unit": "A-02",
+     "campaign_start": 2021,
+     "announced_stop": null,
+     "share": 0.1822721598002497
+    },
+    {
+     "unit": "A-03",
+     "campaign_start": 2018,
+     "announced_stop": null,
+     "share": 0.18726591760299627
+    },
+    {
+     "unit": "A-04",
+     "campaign_start": 2014,
+     "announced_stop": null,
+     "share": 0.18726591760299627
+    },
+    {
+     "unit": "A-05",
+     "campaign_start": 2010,
+     "announced_stop": null,
+     "share": 0.1560549313358302
+    },
+    {
+     "unit": "A-06",
+     "campaign_start": 2013,
+     "announced_stop": null,
+     "share": 0.1560549313358302
+    }
+   ]
+  },
+  "B": {
+   "region": "East Asia",
+   "steel_Mt": 5.853,
+   "emissions_Mt": 14.9,
+   "bf_share_2020": 1.0,
+   "bf_steel_Mt": 5.853,
+   "cut_t_per_t": 2.04,
+   "debt_room": 4.217814371257484,
+   "free_cash_per_year": 0.4230378528656972,
+   "other_investment": 0.0,
+   "already_financed_Mt": 0.0,
+   "allowance_credit_usd_per_t": 0.0,
+   "weakest_grade": "C",
+   "furnaces": [
+    {
+     "unit": "B-01",
+     "campaign_start": 2007,
+     "announced_stop": null,
+     "share": 0.5283018867924528
+    },
+    {
+     "unit": "B-02",
+     "campaign_start": 2016,
+     "announced_stop": null,
+     "share": 0.4716981132075472
+    }
+   ]
+  },
+  "C": {
+   "region": "Europe",
+   "steel_Mt": 9.3,
+   "emissions_Mt": 16.90909090909091,
+   "bf_share_2020": 1.0,
+   "bf_steel_Mt": 9.3,
+   "cut_t_per_t": 1.6181818181818182,
+   "debt_room": 5.7138826185101586,
+   "free_cash_per_year": 0.11117381489841986,
+   "other_investment": 0.0,
+   "already_financed_Mt": 2.3,
+   "allowance_credit_usd_per_t": 135.60378893905192,
+   "weakest_grade": "C",
+   "furnaces": [
+    {
+     "unit": "C-01",
+     "campaign_start": 2021,
+     "announced_stop": 2045,
+     "share": 0.37628865979381443
+    },
+    {
+     "unit": "C-02",
+     "campaign_start": 2014,
+     "announced_stop": 2045,
+     "share": 0.4175257731958763
+    },
+    {
+     "unit": "C-03",
+     "campaign_start": 2007,
+     "announced_stop": 2029,
+     "share": 0.20618556701030927
+    }
+   ]
+  },
+  "D": {
+   "region": "North America",
+   "steel_Mt": 17.05536,
+   "emissions_Mt": 23.03813941503417,
+   "bf_share_2020": 0.8006833712984054,
+   "bf_steel_Mt": 13.655943143507972,
+   "cut_t_per_t": 1.4,
+   "debt_room": -2.8470000000000004,
+   "free_cash_per_year": -1.2715,
+   "other_investment": 0.0,
+   "already_financed_Mt": 0.0,
+   "allowance_credit_usd_per_t": 0.0,
+   "weakest_grade": "D",
+   "furnaces": [
+    {
+     "unit": "D-01",
+     "campaign_start": 2007,
+     "announced_stop": null,
+     "share": 0.1763869132290185
+    },
+    {
+     "unit": "D-02",
+     "campaign_start": 2008,
+     "announced_stop": null,
+     "share": 0.1763869132290185
+    },
+    {
+     "unit": "D-03",
+     "campaign_start": 2021,
+     "announced_stop": null,
+     "share": 0.29871977240398295
+    },
+    {
+     "unit": "D-04",
+     "campaign_start": 2021,
+     "announced_stop": null,
+     "share": 0.14864864864864866
+    },
+    {
+     "unit": "D-05",
+     "campaign_start": 2022,
+     "announced_stop": null,
+     "share": 0.10241820768136557
+    },
+    {
+     "unit": "D-06",
+     "campaign_start": 2013,
+     "announced_stop": null,
+     "share": 0.09743954480796586
+    }
+   ]
+  },
+  "E": {
+   "region": "Several regions",
+   "steel_Mt": 55.6,
+   "emissions_Mt": 99.524,
+   "bf_share_2020": 0.79,
+   "bf_steel_Mt": 41.144,
+   "cut_t_per_t": 2.04,
+   "debt_room": 20.575,
+   "free_cash_per_year": 2.0415,
+   "other_investment": 10.0275,
+   "already_financed_Mt": 1.1,
+   "allowance_credit_usd_per_t": 99.17155745018948,
+   "weakest_grade": "C",
+   "furnaces": [
+    {
+     "unit": "E-01",
+     "campaign_start": 2023,
+     "announced_stop": null,
+     "share": 0.06234724923936356
+    },
+    {
+     "unit": "E-02",
+     "campaign_start": 2023,
+     "announced_stop": null,
+     "share": 0.03491445957404359
+    },
+    {
+     "unit": "E-03",
+     "campaign_start": 2021,
+     "announced_stop": 2027,
+     "share": 0.0455134919447354
+    },
+    {
+     "unit": "E-04",
+     "campaign_start": 2023,
+     "announced_stop": 2030,
+     "share": 0.06733502917851264
+    },
+    {
+     "unit": "E-05",
+     "campaign_start": 2021,
+     "announced_stop": null,
+     "share": 0.057359469300214475
+    },
+    {
+     "unit": "E-06",
+     "campaign_start": 2022,
+     "announced_stop": null,
+     "share": 0.044890019452341764
+    },
+    {
+     "unit": "E-07",
+     "campaign_start": 2025,
+     "announced_stop": null,
+     "share": 0.08978003890468353
+    },
+    {
+     "unit": "E-08",
+     "campaign_start": null,
+     "announced_stop": null,
+     "share": 0.04987779939149085
+    },
+    {
+     "unit": "E-09",
+     "campaign_start": null,
+     "announced_stop": null,
+     "share": 0.04987779939149085
+    },
+    {
+     "unit": "E-10",
+     "campaign_start": 2006,
+     "announced_stop": 2025,
+     "share": 0.06234724923936356
+    },
+    {
+     "unit": "E-11",
+     "campaign_start": null,
+     "announced_stop": 2025,
+     "share": 0.05486557933063993
+    },
+    {
+     "unit": "E-12",
+     "campaign_start": 2023,
+     "announced_stop": null,
+     "share": 0.057359469300214475
+    },
+    {
+     "unit": "E-13",
+     "campaign_start": null,
+     "announced_stop": null,
+     "share": 0.05486557933063993
+    },
+    {
+     "unit": "E-14",
+     "campaign_start": 2005,
+     "announced_stop": 2050,
+     "share": 0.02957753503915407
+    },
+    {
+     "unit": "E-15",
+     "campaign_start": null,
+     "announced_stop": 2050,
+     "share": 0.04346850216968427
+    },
+    {
+     "unit": "E-16",
+     "campaign_start": 2019,
+     "announced_stop": null,
+     "share": 0.03621128235822235
+    },
+    {
+     "unit": "E-17",
+     "campaign_start": 2016,
+     "announced_stop": null,
+     "share": 0.07960496782881939
+    },
+    {
+     "unit": "E-18",
+     "campaign_start": null,
+     "announced_stop": 2030,
+     "share": 0.03242056960446905
+    },
+    {
+     "unit": "E-19",
+     "campaign_start": 1997,
+     "announced_stop": null,
+     "share": 0.0473839094219163
+    }
+   ]
+  },
+  "F": {
+   "region": "Europe",
+   "steel_Mt": 5.8798,
+   "emissions_Mt": 9.686,
+   "bf_share_2020": 0.83,
+   "bf_steel_Mt": 4.880234,
+   "cut_t_per_t": 1.6966686064643621,
+   "debt_room": 0.04384875846501135,
+   "free_cash_per_year": 0.15665914221218963,
+   "other_investment": 3.124717832957111,
+   "already_financed_Mt": 1.9,
+   "allowance_credit_usd_per_t": 135.60378893905192,
+   "weakest_grade": "D",
+   "furnaces": [
+    {
+     "unit": "F-01",
+     "campaign_start": 2023,
+     "announced_stop": 2033,
+     "share": 0.4139433551198257
+    },
+    {
+     "unit": "F-02",
+     "campaign_start": 2015,
+     "announced_stop": 2025,
+     "share": 0.4357298474945534
+    },
+    {
+     "unit": "F-03",
+     "campaign_start": 2004,
+     "announced_stop": 2030,
+     "share": 0.1503267973856209
+    }
+   ]
+  },
+  "G": {
+   "region": "Oceania",
+   "steel_Mt": 6.814,
+   "emissions_Mt": 9.57814,
+   "bf_share_2020": 0.5512180804226592,
+   "bf_steel_Mt": 3.756,
+   "cut_t_per_t": 2.0,
+   "debt_room": 4.748355899419729,
+   "free_cash_per_year": 0.5582527401676337,
+   "other_investment": 2.961121856866538,
+   "already_financed_Mt": 0.0,
+   "allowance_credit_usd_per_t": 0.0,
+   "weakest_grade": "D",
+   "furnaces": [
+    {
+     "unit": "G-01",
+     "campaign_start": 2026,
+     "announced_stop": null,
+     "share": 1.0
+    }
+   ]
+  },
+  "H": {
+   "region": "Europe",
+   "steel_Mt": 7.0357,
+   "emissions_Mt": 12.7,
+   "bf_share_2020": 1.0,
+   "bf_steel_Mt": 7.0357,
+   "cut_t_per_t": 1.605079807268644,
+   "debt_room": 8.58991723100075,
+   "free_cash_per_year": 0.4104589917231001,
+   "other_investment": 1.7500000000000009,
+   "already_financed_Mt": 2.45,
+   "allowance_credit_usd_per_t": 135.60378893905192,
+   "weakest_grade": "D",
+   "furnaces": [
+    {
+     "unit": "H-01",
+     "campaign_start": 2023,
+     "announced_stop": 2027,
+     "share": 0.12781954887218044
+    },
+    {
+     "unit": "H-02",
+     "campaign_start": 2024,
+     "announced_stop": 2030,
+     "share": 0.12781954887218044
+    },
+    {
+     "unit": "H-03",
+     "campaign_start": 2018,
+     "announced_stop": null,
+     "share": 0.49624060150375937
+    },
+    {
+     "unit": "H-04",
+     "campaign_start": 2018,
+     "announced_stop": null,
+     "share": 0.12406015037593984
+    },
+    {
+     "unit": "H-05",
+     "campaign_start": 2016,
+     "announced_stop": 2027,
+     "share": 0.12406015037593984
+    }
+   ]
+  },
+  "I": {
+   "region": "Europe",
+   "steel_Mt": 7.536,
+   "emissions_Mt": 11.19,
+   "bf_share_2020": 0.8358545647558386,
+   "bf_steel_Mt": 6.2989999999999995,
+   "cut_t_per_t": 1.4920288934751549,
+   "debt_room": 4.812493630897789,
+   "free_cash_per_year": 0.6977988382757566,
+   "other_investment": 0.0,
+   "already_financed_Mt": 4.0,
+   "allowance_credit_usd_per_t": 135.60378893905192,
+   "weakest_grade": "C",
+   "furnaces": [
+    {
+     "unit": "I-01",
+     "campaign_start": 2015,
+     "announced_stop": 2030,
+     "share": 0.38105891126025354
+    },
+    {
+     "unit": "I-02",
+     "campaign_start": 2023,
+     "announced_stop": 2030,
+     "share": 0.19388516032811334
+    },
+    {
+     "unit": "I-03",
+     "campaign_start": 2019,
+     "announced_stop": 2040,
+     "share": 0.19388516032811334
+    },
+    {
+     "unit": "I-04",
+     "campaign_start": 1996,
+     "announced_stop": 2025,
+     "share": 0.08202833706189411
+    },
+    {
+     "unit": "I-05",
+     "campaign_start": 2011,
+     "announced_stop": 2025,
+     "share": 0.14914243102162567
+    }
+   ]
+  }
+ }
+}

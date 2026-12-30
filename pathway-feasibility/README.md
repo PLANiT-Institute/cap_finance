@@ -16,6 +16,7 @@ Python 3.8 or later. Nothing to install.
 
     python -m pfr                                   # the four bundled firms
     python -m pfr evaluate data/template_firm.json  # one firm from a file
+    python -m pfr.wide                              # thirteen firms on common rules
     python run_all.py                               # reproduce every number and compare with expected/
     python -m unittest discover -s tests            # tests
 
@@ -55,6 +56,37 @@ Across 32,400 assumption sets per firm (`python -m pfr robustness`), the require
 
 Backtest: 15 of 22 furnaces past a 17-year campaign were relined or closed between 2020 and 2026, against 2 of 12 younger ones (one-sided Fisher exact p = 0.005).
 <!-- results:end -->
+
+## Thirteen firms on common rules
+
+The four bundled firms are measured with their own debt ceilings and announced investment plans. To set firms from different countries side by side, `pfr/wide.py` applies one set of rules to thirteen blast-furnace steelmakers (`data/inputs_wide.json`): debt room is five times average earnings less gross debt, other investment is capital spending above depreciation at its recent pace, and the value of emission allowances saved is taken off the running-cost gap where a carbon price applies. Firms P, N, Q and R are the four firms above with the same furnaces, output and emissions.
+
+    python -m pfr.wide        # the table below, compared with expected/results_wide.json
+
+<!-- wide:start -->
+Base assumptions as above. A dagger marks a firm with at least one estimated input.
+
+| Firm | Region | Required | Can convert | Share | Not converted: furnace life | financial capacity | allocation | Stops first |
+|---|---|---|---|---|---|---|---|---|
+| P | East Asia | 11.1 | 4.7 | 43% | 6.3 | 0.0 | 0.0 | furnace life |
+| N | East Asia | 11.7 | 10.3 | 87% | 0.0 | 0.0 | 1.5 | allocation |
+| Q | East Asia | 5.2 | 1.3 | 26% | 0.0 | 3.8 | 0.0 | financial capacity |
+| R | East Asia | 8.1 | 4.5 | 56% | 0.0 | 2.3 | 1.2 | financial capacity |
+| A † | East Asia | 4.5 | 2.1 | 46% | 0.0 | 2.4 | 0.0 | financial capacity |
+| B | East Asia | 3.2 | 2.0 | 63% | 0.1 | 1.1 | 0.0 | financial capacity |
+| C | Europe | 2.2 | 2.2 | 100% | 0.0 | 0.0 | 0.0 | nothing |
+| D † | North America | 1.9 | 0.0 | 0% | 0.0 | 1.9 | 0.0 | financial capacity |
+| E | Several regions | 16.5 | 12.7 | 77% | 3.8 | 0.0 | 0.0 | furnace life |
+| F † | Europe | 1.4 | 1.4 | 100% | 0.0 | 0.0 | 0.0 | nothing |
+| G † | Oceania | 1.7 | 0.0 | 0% | 1.7 | 0.0 | 0.0 | furnace life |
+| H † | Europe | 1.6 | 1.6 | 100% | 0.0 | 0.0 | 0.0 | nothing |
+| I | Europe | 1.3 | 1.3 | 100% | 0.0 | 0.0 | 0.0 | nothing |
+| All | | 70.4 | 44.3 | 63% | 12.0 | 11.5 | 2.7 | |
+
+Together the thirteen firms can convert 44.3 of the 70.4 Mt the pathway requires (63%). Of the 26.2 Mt they cannot, 46% is held back by furnace life, 44% by financial capacity and 10% by allocation. Across the named cases in `pfr/wide.py` (campaign length, target year, allowance credit, other investment, plants already being built, undated furnaces) the share lies between 54% and 72% for the below-2°C pathway; against the 1.5°C pathway it is 39%.
+<!-- wide:end -->
+
+Three cautions. The firms that convert everything required are firms with low-carbon plants already under construction; with those left out the share is 54%. The result for N and R differs sharply from the four-firm table above, because announced plans are much larger than recent spending and both firms exceed their own debt ceilings; which measure is used should always be stated. And several inputs of the nine added firms are estimates (grade D in the data file), so a single firm's share can move a long way when an estimate is replaced; the total is steadier.
 
 ## How to read the result
 
